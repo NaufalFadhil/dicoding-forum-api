@@ -13,6 +13,6 @@ describe('/health endpoint', () => {
     // Assert
     expect(response.status).toEqual(200);
     expect(response.body.status).toEqual('success');
-    expect(response.body.message).toEqual('Forum API is DOWN');
+    expect(response.body.message).toEqual('Forum API is running');
   });
 });
