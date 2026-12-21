@@ -1,0 +1,16 @@
+services:
+  forum-api:
+    build: .
+    image: forum-api:latest
+    container_name: forum-api
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - main_network
+      - stashidea-shared
+
+networks:
+  main_network:
+    external: true
+  stashidea-shared:
+    external: true
