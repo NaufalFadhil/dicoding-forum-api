@@ -20,9 +20,8 @@ jobs:
           port: ${{ secrets.SSH_PORT }}
           script: |
             set -e
-            cd ~/apps/forum-api
+            cd ~/apps/dicoding-forum-api
             git pull origin main
-            npm ci
-            npm run migrate up
-            pm2 reload forum-api --update-env || pm2 start src/app.js --name forum-api
-            pm2 save
+            docker compose up -d --build
+            docker compose exec -T forum-api npm run migrate up
+            docker compose ps
