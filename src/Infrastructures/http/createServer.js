@@ -39,6 +39,10 @@ const createServer = async (container) => {
     });
   });
 
+  app.get('/health', (req, res) => {
+    res.status(200).json({ status: 'success', message: 'Forum API is running' });
+  });
+
   // 404 handler
   app.use((req, res) => {
     res.status(404).json({
